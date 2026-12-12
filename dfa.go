@@ -44,31 +44,31 @@ func dfaArithOp(s string) bool {
 	return false
 }
 
-func dfaDelimiter(s string) string {
+func dfaDelimiter(s string) Token {
 	switch s {
 	case "(":
-		return "LPAREN"
+		return LPAREN
 	case ")":
-		return "RPAREN"
+		return RPAREN
 	case ";":
-		return "SEMI"
+		return SEMI
 	}
 	return ""
 }
 
-func multiDFA(lexemes []string) ([]string, bool) {
-	tokens := make([]string, 0, len(lexemes))
+func multiDFA(lexemes []string) ([]Token, bool) {
+	tokens := make([]Token, 0, len(lexemes))
 	for _, word := range lexemes {
-		var token string
+		var token Token
 		switch {
 		case dfaVariable(word):
-			token = "VAR"
+			token = VAR
 		case dfaInteger(word):
-			token = "INT_LIT"
+			token = INT_LIT
 		case dfaAssignOp(word):
-			token = "ASSIGN"
+			token = ASSIGN
 		case dfaArithOp(word):
-			token = "ARITH_OP"
+			token = ARITH_OP
 		default:
 			token = dfaDelimiter(word)
 		}
