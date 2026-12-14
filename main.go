@@ -21,7 +21,7 @@ func main() {
 	fmt.Println(lexemes)
 	tokens, ok := multiDFA(lexemes)
 	if !ok {
-		fmt.Fprintln(os.Stderr, "Input ditolak: ditemukan lexeme yang tidak valid")
+		fmt.Fprintln(os.Stderr, "Syntax Error")
 		os.Exit(1)
 	}
 	fmt.Println(FormatTokens(tokens))
